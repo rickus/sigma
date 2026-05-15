@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The National Institute for S.I.G.M.A. Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112244;
+    --navy-light: #1a3a6b;
+    --teal: #0d7377;
+    --teal-light: #14a8ad;
+    --cream: #f5f0e8;
+    --cream-dark: #ede7d9;
+    --red: #b5001f;
+    --gold: #c9a84c;
+    --text: #1a1a2e;
+    --text-light: #4a5568;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP STRIPE ── */
+  .top-stripe {
+    background: var(--red);
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    border-bottom: 4px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-seal {
+    width: 58px;
+    height: 58px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--navy-light);
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: bold;
+    font-family: 'Libre Baskerville', serif;
+    position: relative;
+  }
+
+  .logo-seal::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+  }
+
+  .header-text h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+
+  .header-text p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: 28px;
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(13,115,119,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .badge-solid { background: var(--gold); color: var(--navy); }
+  .badge-outline { border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); }
+  .badge-red { background: var(--red); color: white; }
+
+  .hero h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    color: white;
+    line-height: 1.18;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+
+  .hero h2 em {
+    color: var(--teal-light);
+    font-style: normal;
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.72);
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+
+  .hero-desc strong { color: var(--teal-light); font-weight: 600; }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 1px;
+  }
+
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 13px 28px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 1px;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .hero-stat-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* ── HERO IMAGE ── */
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(30%) contrast(1.05);
+    display: block;
+  }
+
+  .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--navy) 0%, transparent 30%),
+                linear-gradient(to top, var(--navy) 0%, transparent 20%);
+  }
+
+  .image-caption {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    background: rgba(10,22,40,0.85);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 10px 16px;
+    z-index: 2;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1px;
+    max-width: 220px;
+    line-height: 1.5;
+  }
+
+  /* ── DIVIDER BAND ── */
+  .divider-band {
+    background: var(--navy-mid);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    overflow: hidden;
+  }
+
+  .divider-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .divider-dot { color: var(--gold); font-size: 18px; line-height: 1; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--teal);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .section-subtitle {
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 680px;
+    margin-bottom: 52px;
+  }
+
+  /* ── WHAT IS SIGMA ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .what-text p {
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .what-text p strong { color: var(--navy); font-weight: 700; }
+
+  .disorder-card {
+    background: var(--navy);
+    color: white;
+    padding: 32px;
+    border-left: 4px solid var(--gold);
+    border-radius: 2px;
+  }
+
+  .disorder-card h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .disorder-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .disorder-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .disorder-list .di-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--teal-light);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    padding-top: 2px;
+    min-width: 80px;
+  }
+
+  /* ── SYMPTOMS ── */
+  .symptoms-bg {
+    background: var(--cream-dark);
+    border-top: 1px solid rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .symptom-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-top: 3px solid var(--teal);
+    padding: 28px;
+    border-radius: 2px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .symptom-card:hover {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+  }
+
+  .symptom-num {
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .symptom-card h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .symptom-card p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ── SECONDARY SYMPTOMS ── */
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .secondary-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px;
+    border: 1px solid rgba(0,0,0,0.07);
+    background: white;
+    border-radius: 2px;
+  }
+
+  .secondary-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  .secondary-item h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .secondary-item p {
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  /* ── CASE STUDIES ── */
+  .cases-bg {
+    background: var(--navy);
+  }
+
+  .cases-bg .section-title { color: white; }
+  .cases-bg .section-label { color: var(--teal-light); }
+  .cases-bg .section-label::after { background: var(--teal-light); }
+  .cases-bg .section-subtitle { color: rgba(255,255,255,0.6); }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .case-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 36px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 120px;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .case-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .case-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .case-quote {
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .case-score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .score-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .score-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* ── CLINICIAN NOTE ── */
+  .clinician-note {
+    background: rgba(181,0,31,0.12);
+    border: 1px solid rgba(181,0,31,0.3);
+    border-left: 4px solid var(--red);
+    padding: 20px 24px;
+    border-radius: 2px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 24px;
+    max-width: 100%;
+  }
+
+  .clinician-note .note-icon { font-size: 20px; flex-shrink: 0; }
+
+  .clinician-note p {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .clinician-note p strong { color: rgba(255,220,220,0.95); }
+
+  /* ── INFO NOTE ── */
+  .info-note {
+    background: rgba(13,115,119,0.12);
+    border: 1px solid rgba(13,115,119,0.3);
+    border-left: 4px solid var(--teal-light);
+    padding: 20px 24px;
+    border-radius: 2px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+
+  .info-note p { color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.65; }
+  .info-note p strong { color: var(--teal-light); }
+
+  /* ── RECOVERY PROTOCOL ── */
+  .recovery-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    gap: 60px;
+    align-items: start;
+    margin-bottom: 56px;
+  }
+
+  .recovery-text p {
+    color: var(--text-light);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+
+  .recovery-text p strong { color: var(--navy); }
+
+  .protocol-card {
+    background: var(--cream-dark);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 28px;
+    border-radius: 2px;
+  }
+
+  .protocol-card h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .protocol-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .protocol-list li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .protocol-phase {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 3px 8px;
+    border-radius: 1px;
+    flex-shrink: 0;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0,0,0,0.1);
+    border: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 48px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stat-box {
+    background: white;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .stat-box-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 3rem;
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-box-label {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .stat-box-sub {
+    font-size: 11px;
+    color: rgba(74,85,104,0.6);
+    margin-top: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── DOWNLOAD CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 52px;
+    background: var(--navy);
+    border-radius: 2px;
+  }
+
+  .cta-section h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 1.6rem;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.65;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── PHOTO STRIP ── */
+  .photo-strip {
+    background: var(--cream-dark);
+    padding: 60px 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .photo-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .photo-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .photo-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .photo-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .photo-item:hover img {
+    transform: scale(1.04);
+    filter: grayscale(0%) contrast(1.05);
+  }
+
+  .photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(10,22,40,0.85) 0%, transparent 100%);
+    padding: 20px 16px 14px;
+  }
+
+  .photo-overlay p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  footer .footer-logo {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  footer .disclaimer {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 10px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(201,168,76,0.3); }
+    50%       { border-color: rgba(201,168,76,0.8); }
+  }
+
+  .logo-seal { animation: pulse-border 3s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- TOP STRIPE -->
+<div class="top-stripe">
+  IRB APPROVED · HIPAA COMPLIANT · SDI-7 VALIDATED · PEER-REVIEWED · NOT RESPONSIBLE FOR EMOTIONAL DAMAGE
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-seal">Σ</div>
+    <div class="header-text">
+      <h1>The National Institute for S.I.G.M.A. Research</h1>
+      <p>Est. 2007 · Stationery Implementation Glitch & Metadata Anxiety</p>
+    </div>
+    <nav>
+      <a href="#">Research</a>
+      <a href="#">Symptoms</a>
+      <a href="#">Patients</a>
+      <a href="#">Protocol</a>
+      <a href="#">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge-row">
+      <span class="badge badge-solid">Est. 2007</span>
+      <span class="badge badge-outline">Peer-Reviewed Research</span>
+      <span class="badge badge-red">IRB Approved</span>
+    </div>
+    <h2>
+      Pioneering Research Into<br>
+      <em>Occupational Metadata</em><br>
+      Disorders Worldwide
+    </h2>
+    <p class="hero-desc">
+      <strong>S.I.G.M.A.</strong> — Stationery Implementation Glitch &amp; Metadata Anxiety — is a formally recognised occupational disorder affecting professionals across enterprise environments. This institute leads global clinical research into its causes, progression, and recovery pathways.<br><br>
+      If you have ever sent an email addressed to <strong>Dear {{FirstName}}</strong>, you are not alone. You are, however, clinically unwell.
+    </p>
+    <div class="hero-cta">
+      <a href="#protocol" class="btn-primary">View Recovery Protocol</a>
+      <a href="#symptoms" class="btn-secondary">Am I Affected?</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">34</div>
+        <div class="hero-stat-label">Countries Documented</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">6K+</div>
+        <div class="hero-stat-label">Enrolled Patients</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">89%</div>
+        <div class="hero-stat-label">Symptom Reduction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.pexels.com/photos/5327585/pexels-photo-5327585.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Medical researcher" onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200'">
+    <div class="image-caption">Dr. A. Pemberton reviewing the 2023 revised SDI-7 diagnostic criteria.<br>Fig. 1.1 — Distress is evident.</div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider-band">
+  <span class="divider-item">Multicentre Trial Sites: 12</span>
+  <span class="divider-dot">·</span>
+  <span class="divider-item">Industry Sectors Affected: 11</span>
+  <span class="divider-dot">·</span>
+  <span class="divider-item">IRB Protocol: 2019-SIGMA-04</span>
+  <span class="divider-dot">·</span>
+  <span class="divider-item">Comorbidity Rate: High</span>
+  <span class="divider-dot">·</span>
+  <span class="divider-item">Prognosis: Grim, but manageable</span>
+</div>
+
+<!-- WHAT IS SIGMA -->
+<section class="section">
+  <div class="what-grid">
+    <div class="what-text">
+      <div class="section-label">Disorder Overview</div>
+      <h2 class="section-title">What Is S.I.G.M.A.?</h2>
+      <p>
+        <strong>Stationery Implementation Glitch &amp; Metadata Anxiety</strong> is a psychosomatic disorder characterised by acute distress arising from unresolved template fields, corrupted stationery configurations, and residual metadata transmitted in professional correspondence.
+      </p>
+      <p>
+        First catalogued in a 2007 cohort study of 412 administrative professionals, S.I.G.M.A. has since been documented across 34 countries and 11 industry sectors. Its presentation is remarkably consistent regardless of geography, organisational scale, or the number of times IT has been asked to "just fix the email thing."
+      </p>
+      <p>
+        The disorder is characterised by a deep, unshakeable awareness that somewhere in your sent folder, there is an email that begins <strong>"Dear {{RecipientName}}, I hope this {{Season}} finds you well."</strong> It was sent to a client. On Friday. At 4:57 PM.
+      </p>
+    </div>
+    <div class="disorder-card">
+      <h4>Disorder Classification</h4>
+      <ul class="disorder-list">
+        <li>
+          <span class="di-label">Category</span>
+          ICD-Adjacent: Occupational Anxiety Spectrum
+        </li>
+        <li>
+          <span class="di-label">Onset</span>
+          Typically post-onboarding, often triggered by first solo email send
+        </li>
+        <li>
+          <span class="di-label">Chronicity</span>
+          High without intervention. Extremely high in HR departments.
+        </li>
+        <li>
+          <span class="di-label">Comorbid</span>
+          Reply-All Syndrome, CC Fatigue, Out-of-Office Bereavement
+        </li>
+        <li>
+          <span class="di-label">Prognosis</span>
+          Favourable with Protocol adherence. Poor if left near Outlook.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="photo-strip-inner">
+    <div class="section-label" style="color:var(--teal)">Clinical Imagery — File Ref. SIGMA-2024</div>
+    <div class="photo-row">
+      <div class="photo-item">
+        <img src="https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Medical staff reviewing documents" onerror="this.style.background='#e0e0e0'">
+        <div class="photo-overlay"><p>Clinical team reviewing transmitted metadata strings.<br>Expressions: Concern. Disbelief. Recognition.</p></div>
+      </div>
+      <div class="photo-item">
+        <img src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Doctor with clipboard" onerror="this.style.background='#e0e0e0'">
+        <div class="photo-overlay"><p>Senior clinician documenting a patient's inbox count.<br>Current record: 47,221 unread. Patient refuses help.</p></div>
+      </div>
+      <div class="photo-item">
+        <img src="https://images.pexels.com/photos/5214961/pexels-photo-5214961.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Medical consultation" onerror="this.style.background='#e0e0e0'">
+        <div class="photo-overlay"><p>Post-incident debrief following a mass {{FirstName}} deployment.<br>Tissues were provided. Blame was distributed evenly.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYMPTOMS -->
+<section class="symptoms-bg" id="symptoms">
+  <div class="section">
+    <div class="section-label">Symptom Criteria</div>
+    <h2 class="section-title">Diagnostic Symptoms Checklist</h2>
+    <p class="section-subtitle">
+      Clinicians should assess for the presence of three or more of the following criteria over a sustained period exceeding two weeks. Severity is graded on the validated S.I.G.M.A. Distress Index (SDI-7). A score above 28 qualifies the patient for the institutional stationery amnesty programme.
+    </p>
+    <div class="symptoms-grid">
+      <div class="symptom-card">
+        <div class="symptom-num">1</div>
+        <h4>The Options Menu Void</h4>
+        <p>Persistent inability to locate the correct stationery within the email client options panel. Associated with elevated cortisol, compulsive scrolling behaviour, and a growing suspicion that the IT department has moved it again "for your convenience."</p>
+      </div>
+      <div class="symptom-card">
+        <div class="symptom-num">2</div>
+        <h4>The Broken String Effect</h4>
+        <p>Transmission of raw metadata strings — e.g. <code style="background:#f0f0f0;padding:1px 5px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:12px;">{{FirstName}}</code>, <code style="background:#f0f0f0;padding:1px 5px;border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:12px;">{{SenderTitle}}</code> — within formal correspondence. Patients report acute shame, avoidance behaviours, and a desire to move to a remote island with no Wi-Fi.</p>
+      </div>
+      <div class="symptom-card">
+        <div class="symptom-num">3</div>
+        <h4>Phantom Field Fixation</h4>
+        <p>Compulsive re-reading of sent emails in search of unfilled template placeholders. May persist for 48–72 hours post-transmission. In severe cases, the patient begins re-reading emails from 2019 "just to be safe."</p>
+      </div>
+      <div class="symptom-card">
+        <div class="symptom-num">4</div>
+        <h4>Logo Displacement Disorder</h4>
+        <p>Recurrent distress upon discovering that the organisational header image has reverted to a prior iteration, rendered as a broken attachment icon, or been inexplicably replaced with a photograph of someone's dog. The dog was also confused.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECONDARY SYMPTOMS -->
+<section class="section">
+  <div class="section-label">Additional Diagnostic Criteria</div>
+  <h2 class="section-title">Secondary Symptom Presentation</h2>
+  <p class="section-subtitle">These secondary presentations often emerge after the primary SIGMA cluster has been left untreated for more than one quarterly reporting cycle.</p>
+  <div class="secondary-grid">
+    <div class="secondary-item">
+      <div class="secondary-icon">🕐</div>
+      <div>
+        <h4>Timestamp Ruminative Loop</h4>
+        <p>Patient becomes preoccupied with the time an email was sent relative to a perceived deadline. Insomnia and nocturnal device-checking are common sequelae. One patient refreshed their Sent folder 94 times between 11 PM and 2 AM. It did not change. It was not going to change.</p>
+      </div>
+    </div>
+    <div class="secondary-item">
+      <div class="secondary-icon">✍️</div>
+      <div>
+        <h4>Signature Inheritance Confusion</h4>
+        <p>Inability to reconcile multiple inherited email signatures. Patient is frequently observed with two job titles, three phone numbers, a colleague's headshot, and a motivational quote from someone who left the company in 2018.</p>
+      </div>
+    </div>
+    <div class="secondary-item">
+      <div class="secondary-icon">📄</div>
+      <div>
+        <h4>The Name-Title Paralysis</h4>
+        <p>Compulsive hesitation before sending, triggered by uncertainty over whether the recipient's name and title have been updated from the previous correspondence template. The email is ready. The mouse hovers. Time passes. Someone makes tea.</p>
+      </div>
+    </div>
+    <div class="secondary-item">
+      <div class="secondary-icon">📁</div>
+      <div>
+        <h4>Archive Hoarding Compulsion</h4>
+        <p>Retention of 14,000+ unread items in a primary inbox. Patient reports firm intention to "sort them later" for periods exceeding three fiscal years. Later has not arrived. Clinical consensus: later is not coming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases-bg">
+  <div class="section">
+    <div class="section-label">Clinical Case Studies</div>
+    <h2 class="section-title">Anonymised Patient Reports</h2>
+    <p class="section-subtitle">The following excerpts are drawn from structured clinical intake interviews conducted under IRB Protocol 2019-SIGMA-04. All identifying information has been redacted. The emotional damage has not.</p>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-tag">Patient J. — Administrative Coordinator, Midwest Region</div>
+        <div class="case-title">Presentation: Acute Phantom Field Fixation with Timestamp Onset</div>
+        <p class="case-quote">"Had a restless night about being last, but alas — better late than never! I just need to know that the system has registered my submission. I refreshed seventeen times. Then I refreshed to check that I had refreshed correctly."</p>
+        <div class="case-score">
+          <div class="score-value">34/49</div>
+          <div class="score-label">SDI-7 Score — Moderate-Severe<br>Referred for Metadata Exposure Therapy</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-tag">Patient R. — Senior Correspondent, Northeast Sector</div>
+        <div class="case-title">Presentation: Chronic Stationery Frustration with Referential Implosion</div>
+        <p class="case-quote">"REMEMBER to please change your name and title! JUST COPY PLEASE. I wrote it in the stationery notes in 2019. It is still not correct. It will never be correct. I have accepted this. I have not accepted this."</p>
+        <div class="case-score">
+          <div class="score-value">41/49</div>
+          <div class="score-label">SDI-7 Score — Severe<br>Currently enrolled in Phase III SIGMA-CLEAR trial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="clinician-note">
+      <div class="note-icon">⚠️</div>
+      <p><strong>Clinician Note — Patient M. (Timestamp Ruminative Loop, Acute):</strong> Patient M. presented following a self-reported "sending incident" in which a time-sensitive communication was despatched at 11:58 PM. The patient subsequently experienced two nights of non-restorative sleep, repeated device-checking, and an inability to attend to morning correspondence without first verifying the delivery receipt. The delivery receipt confirmed delivery at 11:58 PM. The patient did not find this comforting. Patients exhibiting acute timestamp fixation should be screened for co-morbid <strong>Delivery Receipt Dependency (DRD)</strong> prior to initiating standard S.I.G.M.A. protocol.</p>
+    </div>
+
+    <div class="info-note">
+      <div class="note-icon">ℹ️</div>
+      <p><strong>Patient D. — Nocturnal Metadata Vigilance:</strong> Patient D. reports waking between 02:00 and 04:00 on nights following bulk correspondence campaigns to manually verify that no raw placeholder strings were transmitted to external recipients. The patient has developed a secondary compulsion of composing corrective apology emails that are never sent, but which now occupy an organised folder labelled "Contingencies." This presentation represents a clinically significant subtype: <strong>Anticipatory Retraction Syndrome (ARS)</strong>, now listed as a formal S.I.G.M.A. specifier in the 2023 revised diagnostic criteria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOVERY PROTOCOL -->
+<section class="section" id="protocol">
+  <div class="section-label">Recovery Pathway</div>
+  <h2 class="section-title">The S.I.G.M.A. Recovery Protocol</h2>
+  <div class="recovery-grid">
+    <div class="recovery-text">
+      <p>
+        Developed over six years of multicentre clinical trials involving 6,000+ enrolled patients across 12 trial sites, the <strong>S.I.G.M.A. Recovery Protocol</strong> is a structured, evidence-based intervention combining Metadata Exposure Therapy (MET), stationery remediation workshops, and supervised template auditing sessions.
+      </p>
+      <p>
+        The protocol is available for download by licensed clinicians, occupational health practitioners, and institutional IT departments operating under a verified clinical research agreement. It is not available to the person in your office who insists the template was "fine before you touched it." That person is beyond our jurisdiction.
+      </p>
+      <p>
+        Outcomes data from Phase III trials indicate an 89% reduction in self-reported metadata distress, a 74% decrease in unsolicited IT-desk walk-ins, and — most remarkably — a 61% improvement in what patients describe as "just pressing send without spiralling."
+      </p>
+    </div>
+    <div class="protocol-card">
+      <h4>Protocol Includes</h4>
+      <ul class="protocol-list">
+        <li>
+          <span class="protocol-phase">Phase I</span>
+          Stationery Environment Audit (Weeks 1–2)
+        </li>
+        <li>
+          <span class="protocol-phase">Phase II</span>
+          Controlled Placeholder Exposure (Weeks 3–5)
+        </li>
+        <li>
+          <span class="protocol-phase">Phase III</span>
+          Live Send Desensitisation (Weeks 6–8)
+        </li>
+        <li>
+          <span class="protocol-phase">Phase IV</span>
+          Relapse Prevention &amp; Signature Hygiene
+        </li>
+        <li>
+          <span class="protocol-phase">Ongoing</span>
+          Monthly SDI-7 Reassessment &amp; Outlook Avoidance Support Group
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-box-num">89%</div>
+      <div class="stat-box-label">Symptom Reduction</div>
+      <div class="stat-box-sub">After completing all four protocol phases</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-box-num">6K+</div>
+      <div class="stat-box-label">Enrolled Patients</div>
+      <div class="stat-box-sub">Across 12 multicentre trial sites globally</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-box-num">34</div>
+      <div class="stat-box-label">Countries</div>
+      <div class="stat-box-sub">Where S.I.G.M.A. has been formally documented</div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h3>Download the Recovery Protocol</h3>
+    <p>Available to licensed clinicians and institutional IT departments. Please note: downloading the protocol will not fix your stationery settings. That requires a separate referral.</p>
+    <a href="#" class="btn-primary">Download the Recovery Protocol</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">The National Institute for S.I.G.M.A. Research</div>
+  <p>Est. 2007 · IRB Protocol 2019-SIGMA-04 · SDI-7 Validated · Peer-Reviewed</p>
+  <div class="disclaimer">
+    This is a work of institutional satire. S.I.G.M.A. is not a real medical condition, though anyone who has sent a bulk email addressed to "Dear {{FirstName}}" may beg to differ. The National Institute for S.I.G.M.A. Research accepts no liability for emotional distress caused by reading this page, particularly if it prompted you to check your Sent folder.
+  </div>
+</footer>
+
+</body>
+</html>
